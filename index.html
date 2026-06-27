@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUUNGANO HUB - Karibu</title>
+    <style>
+        /* CSS Rahisi na Safi - Gradient ya Bluu na Kijani */
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e3a8a 0%, #064e3b 100%);
+            font-family: sans-serif;
+            box-sizing: border-box;
+        }
+
+        /* Kadi ya katikati */
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+            background-color: #131c2e;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .header h2 { margin: 0; color: #ffffff; font-size: 22px; }
+        .header p { margin: 5px 0 0 0; color: #94a3b8; font-size: 13px; }
+
+        /* Kuficha na kuonyesha fomu */
+        .form-box { display: none; }
+        .form-box.active { display: block; }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group label { font-size: 13px; color: #cbd5e1; font-weight: bold; }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background-color: #0b0f19;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            box-sizing: border-box;
+            height: 45px;
+        }
+        .form-control:focus { outline: none; border-color: #2563eb; }
+
+        /* Kitufe (Button) */
+        .btn {
+            width: 100%;
+            background: linear-gradient(to right, #2563eb, #16a34a);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Viunganishi vya kubadili fomu */
+        .toggle-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+        .toggle-text a { color: #2563eb; text-decoration: none; font-weight: bold; }
+        .toggle-text a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-card">
+        <!-- Kichwa cha Ukurasa -->
+        <div class="header">
+            <div style="font-size: 30px; margin-bottom: 5px;">🇹🇿</div>
+            <h2>MUUNGANO HUB</h2>
+            <p>Lango la Kodi, Uhamiaji na Fursa</p>
+        </div>
+
+        <!-- 1. FOMU YA KUNZA / KUJISAJILI -->
+        <div id="registerBox" class="form-box active">
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Majina Kamili:</label>
+                    <input type="text" placeholder="Ingiza majina yako" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Namba ya NIDA (Tarakimu 20):</label>
+                    <input type="text" id="regNida" maxlength="20" placeholder="Ingiza namba ya NIDA" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Namba ya Simu:</label>
+                    <input type="tel" placeholder="07XXXXXXXX" class="form-control" required>
+                </div>
+                <button type="submit" class="btn">Sajili Akaunti</button>
+            </form>
+            <div class="toggle-text">
+                Ushasajili tayari? <a href="#" onclick="showForm('login')">Ingia hapa</a>
+            </div>
+        </div>
+
+        <!-- 2. FOMU YA KUINGIA (LOGIN) -->
+        <div id="loginBox" class="form-box">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Namba ya NIDA:</label>
+                    <input type="text" id="loginNida" maxlength="20" placeholder="Ingiza namba ya NIDA" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Nenosiri / OTP:</label>
+                    <input type="password" placeholder="••••••" class="form-control" required>
+                </div>
+                <button type="submit" class="btn">Ingia Mfumuni</button>
+            </form>
+            <div class="toggle-text">
+                Huna akaunti? <a href="#" onclick="showForm('register')">Jisajili hapa</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript ya Kubadilisha Fomu na Kwenda Kwenye Dashboard -->
+    <script>
+        // Kazi ya kubadili kati ya fomu ya usajili na kuingia
+        function showForm(mode) {
+            const regBox = document.getElementById("registerBox");
+            const loginBox = document.getElementById("loginBox");
+            
+            if (mode === 'register') {
+                regBox.classList.add("active");
+                loginBox.classList.remove("active");
+            } else {
+                loginBox.classList.add("active");
+                regBox.classList.remove("active");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Unapobofya kusajili
+            document.getElementById("registerForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const nida = document.getElementById("regNida").value.trim();
+                
+                if (nida.length !== 20 || isNaN(nida)) {
+                    alert("⚠️ Error: Namba ya NIDA lazima iwe na tarakimu 20 tu!");
+                    return;
+                }
+                
+                alert("Usajili Umefanikiwa! Sasa tafadhali ingia.");
+                showForm('login');
+                document.getElementById("loginNida").value = nida; // Inajaza namba kiotomatiki
+            });
+
+            // Unapobofya kuingia
+            document.getElementById("loginForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const loginNida = document.getElementById("loginNida").value.trim();
+                
+                if (loginNida.length !== 20 || isNaN(loginNida)) {
+                    alert("⚠️ Error: Namba ya NIDA lazima iwe na tarakimu 20 tu!");
+                    return;
+                }
+
+                // Inakuhifadhi na kukupeleka kwenye dashboard
+                localStorage.setItem("userNida", loginNida);
+                window.location.href = "dashboard.html";
+            });
+        });
+    </script>
+</body>
+</html>

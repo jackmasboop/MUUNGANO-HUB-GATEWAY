@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHG - Simple Dashboard</title>
+    <style>
+        /* CSS Safi na Rahisi - Giza la Kiserikali lenye Bluu na Kijani */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            display: flex;
+        }
+
+        /* Menu ya Kushoto (Sidebar) */
+        .sidebar {
+            width: 250px;
+            background-color: #131c2e;
+            height: 100vh;
+            position: fixed;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sidebar h2 { margin: 0; font-size: 20px; color: #ffffff; }
+        .sidebar p { margin: 5px 0 30px 0; font-size: 12px; color: #16a34a; font-weight: bold; }
+        
+        .nav-links a {
+            display: block;
+            padding: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .nav-links a.active { background-color: #2563eb; color: #ffffff; }
+        .nav-links a:hover { background-color: rgba(255,255,255,0.05); color: #ffffff; }
+
+        /* Eneo Kuu la Maudhui */
+        .main-content {
+            margin-left: 250px;
+            padding: 40px;
+            width: calc(100% - 250px);
+            box-sizing: border-box;
+            display: flex;
+            gap: 30px;
+        }
+
+        /* Sehemu ya Kushoto (Mifumo na Kazi) */
+        .left-side { flex: 1.5; }
+        
+        /* Sehemu ya Kulia (Elimu ya Muungano) */
+        .right-side { flex: 1; }
+
+        /* Kadi za Takwimu (Kodi, Pasipoti, Fursa) */
+        .metrics {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .metric-card {
+            flex: 1;
+            background-color: #131c2e;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .metric-card small { color: #94a3b8; font-size: 11px; text-transform: uppercase; font-weight: bold; }
+        .metric-card h3 { margin: 10px 0 5px 0; font-size: 24px; color: #ffffff; }
+        .metric-card p { margin: 0; font-size: 12px; color: #16a34a; }
+
+        /* Kadi Kubwa za Kawaida */
+        .box {
+            background-color: #131c2e;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .box h3 { margin-top: 0; margin-bottom: 15px; color: #ffffff; }
+        .box p { color: #94a3b8; font-size: 14px; line-height: 1.6; }
+
+        /* Vitufe (Buttons) */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #2563eb, #16a34a);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* Orodha ya Kazi */
+        .job-row {
+            background-color: #0b0f19;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+        .badge-bara { background-color: rgba(22, 163, 74, 0.15); color: #4def91; }
+        .badge-znz { background-color: rgba(37, 99, 235, 0.15); color: #6ba4ff; }
+
+        /* Ticker Maandishi Yanayoteleza Chini ya Elimu */
+        .ticker-box {
+            background-color: #0b0f19;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .ticker-box strong { color: #4def91; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Layout -->
+    <div class="sidebar">
+        <h2>⚡ MHG PORTAL</h2>
+        <p>Muungano Hub & Gateway</p>
+        <div class="nav-links">
+            <a href="dashboard.html" class="active">📊 Dashboard</a>
+            <a href="kodi.html">💵 TRA & ZRA (Kodi)</a>
+            <a href="uhamiaji.html"> Oasis 🛂 Uhamiaji</a>
+            <a href="fursa.html">💼 Fursa na Ajira</a>
+        </div>
+    </div>
+
+    <!-- Main Workspace Area -->
+    <div class="main-content">
+        
+        <!-- UPANDE WA KUSHOTO (Mifumo Halisi na Kazi) -->
+        <div class="left-side">
+            <div style="margin-bottom: 30px;">
+                <h1 style="margin: 0; font-size: 28px;">Habari, Kijana!</h1>
+                <p style="margin: 5px 0 0 0; color: #94a3b8;">Umeunganishwa kwenye soko la pamoja la ajira na huduma za Muungano.</p>
+            </div>
+
+            <!-- Kadi tatu za Takwimu -->
+            <div class="metrics">
+                <div class="metric-card">
+                    <small>Kodi (TRA/ZRA)</small>
+                    <h3>0.00 TZS</h3>
+                    <p>✨ Double Tax Guard Active</p>
+                </div>
+                <div class="metric-card">
+                    <small>Pasipoti ya Muungano</small>
+                    <h3 style="color: #2563eb;">Hatua ya 3/4</h3>
+                    <p style="color: #94a3b8;">Uhakiki unakamilishwa</p>
+                </div>
+                <div class="metric-card">
+                    <small>Fursa Mpya Leo</small>
+                    <h3 style="color: #f59e0b;">142</h3>
+                    <p style="color: #94a3b8;">Kazi Pande Zote Mbili</p>
+                </div>
+            </div>
+
+            <!-- Kadi ya Kinga ya Kodi -->
+            <div class="box">
+                <h3>🛡️ Ulinzi wa Mipaka ya Kiuchumi</h3>
+                <p>Mizigo na huduma zako za kidijitali kuvuka bahari sasa hivi hazitozwi kodi pacha. Mfumo unasawazisha makadirio ya TRA (Bara) na ZRA (Zanzibar) papo hapo.</p>
+                <a href="kodi.html" class="btn">Fungua Lango la Kodi</a>
+            </div>
+
+            <!-- Kadi ya Kazi fupi -->
+            <div class="box">
+                <h3>💼 Muhtasari wa Kazi Kitaifa</h3>
+                <div id="miniJobBoard"></div>
+                <a href="fursa.html" style="color: #2563eb; text-decoration: none; font-size: 14px; font-weight: bold; display: block; margin-top: 15px;">Ona Fursa Zote 142 &rarr;</a>
+            </div>
+        </div>
+
+        <!-- UPANDE WA KULIA (Elimu na Uzalendo) -->
+        <div class="right-side">
+            <div class="box" style="border: 1px solid rgba(59, 130, 246, 0.2);">
+                <h3 style="text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">🇹🇿 ELIMU YA MUUNGANO</h3>
+                
+                <p>
+                    Je, unajua kuwa Muungano wetu unakupa soko kubwa la zaidi ya watumiaji milioni 60? Umbali wa kijiografia usikukatishe tamaa. Kutafuta nafasi za kazi Bara au fursa za Uchumi wa Buluu Visiwani sasa hivi hakuhitaji safari ndefu wala gharama kubwa.
+                </p>
+                <p>
+                    <strong>Suluhisho Lipo Hapa:</strong> Kupitia jukwaa la <strong>Muungano Hub & Gateway</strong>, huduma zote muhimu za kiserikali—kuanzia uhakiki wa kodi, pasipoti, hadi upatikanaji wa zabuni na ruzuku—zimeunganishwa chini ya mfumo mmoja ili kukuwezesha wewe kijana kukua kiuchumi bila vizuizi!
+                </p>
+
+                <!-- Ujumbe wa Chini -->
+                <div class="ticker-box">
+                    <strong>🤝 TANGANYIKA NA ZANZIBAR PAMOJA TUNAWEZA!</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script fupi ya Kujaza Kazi -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const board = document.getElementById("miniJobBoard");
+            if(board) {
+                const quickJobs = [
+                    { title: "Afisa Uchumi wa Buluu", side: "Zanzibar", badgeCls: "badge-znz" },
+                    { title: "Mhandisi wa Mifumo TCRA", side: "Bara", badgeCls: "badge-bara" }
+                ];
+                board.innerHTML = quickJobs.map(job => `
+                    <div class="job-row">
+                        <div><strong>${job.title}</strong></div>
+                        <span class="badge ${job.badgeCls}">${job.side}</span>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+</html>

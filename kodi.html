@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHG - Lango la Kodi</title>
+    <style>
+        /* CSS Safi na Rahisi - Giza la Kiserikali lenye Bluu na Kijani */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            display: flex;
+        }
+
+        /* Menu ya Kushoto (Sidebar) */
+        .sidebar {
+            width: 250px;
+            background-color: #131c2e;
+            height: 100vh;
+            position: fixed;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sidebar h2 { margin: 0; font-size: 20px; color: #ffffff; }
+        .sidebar p { margin: 5px 0 30px 0; font-size: 12px; color: #16a34a; font-weight: bold; }
+        
+        .nav-links a {
+            display: block;
+            padding: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .nav-links a.active { background-color: #2563eb; color: #ffffff; }
+        .nav-links a:hover { background-color: rgba(255,255,255,0.05); color: #ffffff; }
+
+        /* Eneo Kuu la Maudhui */
+        .main-content {
+            margin-left: 250px;
+            padding: 40px;
+            width: calc(100% - 250px);
+            box-sizing: border-box;
+            max-width: 900px; /* Inafanya fomu isitandaoe sana iwe rahisi kusoma */
+        }
+
+        /* Header Area */
+        .header-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 15px;
+        }
+        .header-area h1 { margin: 0; font-size: 24px; color: #ffffff; }
+        .header-area a { color: #2563eb; text-decoration: none; font-size: 14px; font-weight: bold; }
+        .header-area a:hover { text-decoration: underline; }
+
+        /* Kadi Kubwa za Fomu (Boxes) */
+        .box {
+            background-color: #131c2e;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .box h3 { margin-top: 0; margin-bottom: 20px; color: #16a34a; font-size: 18px; }
+
+        /* Mfumo wa Input na Select */
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-group label { font-size: 13px; color: #cbd5e1; font-weight: 600; }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background-color: #1d293e;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            box-sizing: border-box;
+            height: 45px;
+        }
+        .form-control:focus { outline: none; border-color: #2563eb; }
+
+        /* Vitufe (Buttons) */
+        .btn-calc {
+            width: 100%;
+            background: linear-gradient(to right, #2563eb, #16a34a);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: opacity 0.2s;
+        }
+        .btn-calc:hover { opacity: 0.9; }
+
+        /* Ledger / Mahesabu ya Muhtasari */
+        .ledger-box {
+            background-color: #0b0f19;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .ledger-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #94a3b8;
+        }
+        .ledger-row.highlight {
+            color: #4def91;
+            font-weight: bold;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 12px;
+        }
+        .ledger-row.total {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 12px;
+            margin-bottom: 0;
+        }
+
+        /* Success Alert Text */
+        .alert-success {
+            background-color: rgba(22, 163, 74, 0.08);
+            border: 1px solid rgba(22, 163, 74, 0.15);
+            color: #4def91;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Layout -->
+    <div class="sidebar">
+        <h2>⚡ MHG PORTAL</h2>
+        <p>Muungano Hub & Gateway</p>
+        <div class="nav-links">
+            <a href="dashboard.html">📊 Dashboard</a>
+            <a href="kodi.html" class="active">💵 TRA & ZRA (Kodi)</a>
+            <a href="uhamiaji.html"> Passport 🛂 Uhamiaji</a>
+            <a href="fursa.html">💼 Fursa na Ajira</a>
+        </div>
+    </div>
+
+    <!-- Main Workspace Area -->
+    <div class="main-content">
+        
+        <!-- Header -->
+        <div class="header-area">
+            <h1>💵 Lango la Kodi la Muungano</h1>
+            <a href="dashboard.html">&larr; Rudi Dashboard</a>
+        </div>
+
+        <!-- Fomu ya Kikokotoo -->
+        <div class="box">
+            <h3>Kikokotoo cha Kuzuia Kodi Pacha (Double Taxation Guard)</h3>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Mizigo/Huduma Inatoka Upande wa:</label>
+                    <select id="sourceTax" class="form-control">
+                        <option value="TRA">Tanzania Bara (TRA)</option>
+                        <option value="ZRA">Zanzibar (ZRA)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mizigo/Huduma Inaenda Upande wa:</label>
+                    <select id="destTax" class="form-control">
+                        <option value="ZRA">Zanzibar (ZRA)</option>
+                        <option value="TRA">Tanzania Bara (TRA)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label>Gharama ya Bidhaa / Thamani ya Ankara (TZS):</label>
+                <input type="number" id="amountInput" value="1000000" class="form-control">
+            </div>
+
+            <button id="calcTaxBtn" class="btn-calc">Chakata Upatanisho wa Kodi</button>
+        </div>
+
+        <!-- Muhtasari wa Mahesabu -->
+        <div class="box">
+            <h3 style="color: #ffffff;">Muhtasari wa Makadirio ya Kidijitali</h3>
+            
+            <div class="ledger-box">
+                <div class="ledger-row">
+                    <span>Kodi ya Upande wa Asili (18% VAT):</span>
+                    <span id="sourceTaxCost" style="color: #ffffff; font-weight: 600;">180,000 TZS</span>
+                </div>
+                <div class="ledger-row">
+                    <span>Kodi Inayokadiriwa Upande wa Pili (Pacha):</span>
+                    <span id="destTaxCost" style="color: #ffffff; font-weight: 600;">180,000 TZS</span>
+                </div>
+                <div class="ledger-row highlight">
+                    <span>Nafuu ya Muungano (Tax Offset Relief):</span>
+                    <span id="taxOffset">-180,000 TZS</span>
+                </div>
+                <div class="ledger-row total">
+                    <span>Jumla Mpya ya Kulipa Mpakani:</span>
+                    <span id="finalTaxDue" style="color: #4def91;">0.00 TZS</span>
+                </div>
+            </div>
+
+            <div class="alert-success">
+                🎉 Mfumo umefuta Kodi Pacha kiotomatiki kwa kusawazisha hesabu za TRA na ZRA kwa wakati mmoja (Real-time Integration).
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript ya Ndani kwa ajili ya Live Calculation Demo -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const calcBtn = document.getElementById("calcTaxBtn");
+            
+            if (calcBtn) {
+                calcBtn.addEventListener("click", () => {
+                    const amount = parseFloat(document.getElementById("amountInput").value);
+                    
+                    if (!amount || amount <= 0) {
+                        alert("Tafadhali weka kiasi halali cha fedha!");
+                        return;
+                    }
+
+                    // Mahesabu ya kodi (18% VAT ya mfano)
+                    const sourceTaxCost = amount * 0.18;
+                    const destTaxCost = amount * 0.18;
+                    
+                    // Algorithm ya Kufuta kodi pacha (Double Taxation Shield)
+                    const taxOffset = destTaxCost; 
+                    const finalDue = (sourceTaxCost + destTaxCost) - taxOffset;
+
+                    // Display matokeo kwenye Screen Live
+                    document.getElementById("sourceTaxCost").innerText = sourceTaxCost.toLocaleString() + " TZS";
+                    document.getElementById("destTaxCost").innerText = destTaxCost.toLocaleString() + " TZS";
+                    document.getElementById("taxOffset").innerText = "-" + taxOffset.toLocaleString() + " TZS";
+                    document.getElementById("finalTaxDue").innerText = finalDue.toFixed(2) + " TZS";
+                });
+            }
+        });
+    </script>
+</body>
+</html>

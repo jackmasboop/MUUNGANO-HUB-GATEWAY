@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHG - Lango la Uhamiaji</title>
+    <style>
+        /* CSS Safi na Rahisi - Giza la Kiserikali lenye Bluu na Kijani */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            display: flex;
+        }
+
+        /* Menu ya Kushoto (Sidebar) */
+        .sidebar {
+            width: 250px;
+            background-color: #131c2e;
+            height: 100vh;
+            position: fixed;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sidebar h2 { margin: 0; font-size: 20px; color: #ffffff; }
+        .sidebar p { margin: 5px 0 30px 0; font-size: 12px; color: #16a34a; font-weight: bold; }
+        
+        .nav-links a {
+            display: block;
+            padding: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .nav-links a.active { background-color: #2563eb; color: #ffffff; }
+        .nav-links a:hover { background-color: rgba(255,255,255,0.05); color: #ffffff; }
+
+        /* Eneo Kuu la Maudhui */
+        .main-content {
+            margin-left: 250px;
+            padding: 40px;
+            width: calc(100% - 250px);
+            box-sizing: border-box;
+            max-width: 900px;
+        }
+
+        /* Header Area */
+        .header-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 15px;
+        }
+        .header-area h1 { margin: 0; font-size: 24px; color: #ffffff; }
+        .header-area a { color: #2563eb; text-decoration: none; font-size: 14px; font-weight: bold; }
+        .header-area a:hover { text-decoration: underline; }
+
+        /* Kadi Kubwa (Boxes) */
+        .box {
+            background-color: #131c2e;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .box h3 { margin-top: 0; margin-bottom: 15px; color: #ffffff; font-size: 18px; }
+        .box p { color: #94a3b8; font-size: 14px; line-height: 1.6; }
+
+        /* Mfumo wa Tracker ya Pasipoti (Step Tracker) */
+        .tracker-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+        }
+        .step {
+            flex: 1;
+            position: relative;
+        }
+        .circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #374151;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px auto;
+            font-weight: bold;
+            font-size: 14px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .step.done .circle { background-color: #16a34a; color: #ffffff; }
+        .step.active .circle { background-color: #2563eb; color: #ffffff; border-color: #60a5fa; }
+        
+        .step-text { font-size: 12px; font-weight: 600; color: #94a3b8; }
+        .step.done .step-text { color: #16a34a; }
+        .step.active .step-text { color: #2563eb; }
+
+        /* Kitufe (Button) */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #2563eb, #16a34a);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+
+        /* Alert Status Display */
+        .status-box {
+            background-color: #0b0f19;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Layout -->
+    <div class="sidebar">
+        <h2>⚡ MHG PORTAL</h2>
+        <p>Muungano Hub & Gateway</p>
+        <div class="nav-links">
+            <a href="dashboard.html">📊 Dashboard</a>
+            <a href="kodi.html">💵 TRA & ZRA (Kodi)</a>
+            <a href="uhamiaji.html" class="active">🛂 Uhamiaji</a>
+            <a href="fursa.html">💼 Fursa na Ajira</a>
+        </div>
+    </div>
+
+    <!-- Main Workspace Area -->
+    <div class="main-content">
+        
+        <!-- Header -->
+        <div class="header-area">
+            <h1>🛂 Idara ya Uhamiaji ya Muungano</h1>
+            <a href="dashboard.html">&larr; Rudi Dashboard</a>
+        </div>
+
+        <!-- Tracker ya Pasipoti -->
+        <div class="box">
+            <h3>Ufuatiliaji wa Hati ya Kusafiria (Passport Tracking)</h3>
+            <p>Mifumo yetu imeunganishwa moja kwa moja ili kuhakikisha pasipoti za vijana wabunifu zinapatikana kwa haraka ndani ya saa 48 kwa ajili ya fursa za kikanda.</p>
+            
+            <!-- Mfumo wa Hatua (Tracker Rows) -->
+            <div class="tracker-row">
+                <div class="step done">
+                    <div class="circle">✓</div>
+                    <div class="step-text">Maombi Kupokelewa</div>
+                </div>
+                <div class="step done">
+                    <div class="circle">✓</div>
+                    <div class="step-text">Uhakiki wa NIDA</div>
+                </div>
+                <div id="step3Card" class="step active">
+                    <div id="circle3" class="circle">3</div>
+                    <div id="text3" class="step-text">Ulinzi & Usalama</div>
+                </div>
+                <div id="step4Card" class="step">
+                    <div id="circle4" class="circle">4</div>
+                    <div id="text4" class="step-text">Kuchapishwa</div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button id="speedUpBtn" class="btn">Harakisha Uhakiki (Saa 48 Engine)</button>
+            </div>
+        </div>
+
+        <!-- Sehemu ya Vibali vya Kusafiri -->
+        <div class="box">
+            <h3 style="color: #2563eb;">Kibali cha Kusafiri Kibiashara (AfCFTA/EAC Gateway)</h3>
+            <p>Kama mfanyabiashara kijana, huna haja ya kuzunguka ofisi mbalimbali. Mfumo unahakiki kiotomatiki kuwa huna deni la kodi (TRA/ZRA) ili kukupa kibali papo hapo.</p>
+            
+            <div class="status-box">
+                <p style="margin: 0; color: #ffffff;"><strong>Hali ya Kibali cha Sasa:</strong> <span id="permitStatus" style="color: #f59e0b; font-weight: bold;">Hakuna Maombi Yaliyofanyika</span></p>
+            </div>
+            
+            <button id="applyPermitBtn" class="btn" style="background: #16a34a;">Anzisha Ombi la Kibali Kipya</button>
+        </div>
+
+    </div>
+
+    <!-- JavaScript ya Ndani kwa ajili ya Demo Interactive Interactive -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const speedUpBtn = document.getElementById("speedUpBtn");
+            const applyPermitBtn = document.getElementById("applyPermitBtn");
+
+            if (speedUpBtn) {
+                speedUpBtn.addEventListener("click", () => {
+                    const step3Card = document.getElementById("step3Card");
+                    const step4Card = document.getElementById("step4Card");
+                    const circle3 = document.getElementById("circle3");
+                    const circle4 = document.getElementById("circle4");
+                    const text3 = document.getElementById("text3");
+                    const text4 = document.getElementById("text4");
+
+                    alert("Mifumo ya usalama ya Uhamiaji imehakiki NIDA yako. Uhakiki umekamilika kikamilifu!");
+
+                    // Badilisha hatua ya 3 kuwa imekamilika (Kijani)
+                    step3Card.classList.remove("active");
+                    step3Card.classList.add("done");
+                    circle3.innerText = "✓";
+                    circle3.style.backgroundColor = "#16a34a";
+                    text3.style.color = "#16a34a";
+
+                    // Washa hatua ya 4 kuwa active (Bluu)
+                    step4Card.classList.add("active");
+                    circle4.style.backgroundColor = "#2563eb";
+                    circle4.style.color = "#ffffff";
+                    text4.style.color = "#2563eb";
+                });
+            }
+
+            if (applyPermitBtn) {
+                applyPermitBtn.addEventListener("click", () => {
+                    const status = document.getElementById("permitStatus");
+                    status.innerText = "Kibali Kimeidhinishwa (Tayari Kusafiri)";
+                    status.style.color = "#4def91";
+                    alert("Kibali chako cha biashara ya kikanda kimetolewa papo hapo kwa kuwa huna deni lolote la kodi nchini.");
+                });
+            }
+        });
+    </script>
+</body>
+</html>

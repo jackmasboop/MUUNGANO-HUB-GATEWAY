@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHG - Fursa na Ajira</title>
+    <style>
+        /* CSS Safi na Rahisi - Giza la Kiserikali lenye Bluu na Kijani */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            display: flex;
+        }
+
+        /* Menu ya Kushoto (Sidebar) */
+        .sidebar {
+            width: 250px;
+            background-color: #131c2e;
+            height: 100vh;
+            position: fixed;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sidebar h2 { margin: 0; font-size: 20px; color: #ffffff; }
+        .sidebar p { margin: 5px 0 30px 0; font-size: 12px; color: #16a34a; font-weight: bold; }
+        
+        .nav-links a {
+            display: block;
+            padding: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .nav-links a.active { background-color: #2563eb; color: #ffffff; }
+        .nav-links a:hover { background-color: rgba(255,255,255,0.05); color: #ffffff; }
+
+        /* Eneo Kuu la Maudhui */
+        .main-content {
+            margin-left: 250px;
+            padding: 40px;
+            width: calc(100% - 250px);
+            box-sizing: border-box;
+            max-width: 1000px;
+        }
+
+        /* Header Area */
+        .header-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 15px;
+        }
+        .header-area h1 { margin: 0; font-size: 24px; color: #ffffff; }
+        .header-area a { color: #2563eb; text-decoration: none; font-size: 14px; font-weight: bold; }
+        .header-area a:hover { text-decoration: underline; }
+
+        /* Kadi ya Vichujio (Filter Box) */
+        .filter-box {
+            background-color: #131c2e;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .filter-box span { font-size: 14px; font-weight: bold; color: #cbd5e1; }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .filter-btn {
+            background-color: #1d293e;
+            color: #94a3b8;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+
+        /* Mfumo wa Grid ya Makadi ya Kazi */
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .opportunities-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Kadi ya Fursa binafsi */
+        .opp-card {
+            background-color: #131c2e;
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .opp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        .opp-title { margin: 0; font-size: 16px; color: #ffffff; font-weight: bold; }
+        .opp-meta { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+        .opp-desc { font-size: 13px; color: #cbd5e1; line-height: 1.6; margin: 15px 0; }
+
+        /* Badges za Maeneo */
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; text-transform: uppercase; }
+        .badge-bara { background-color: rgba(22, 163, 74, 0.15); color: #4def91; }
+        .badge-znz { background-color: rgba(37, 99, 235, 0.15); color: #6ba4ff; }
+
+        /* Vitufe vya kuomba kazi */
+        .btn-apply {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            transition: opacity 0.2s;
+        }
+        .btn-apply:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Layout -->
+    <div class="sidebar">
+        <h2>⚡ MHG PORTAL</h2>
+        <p>Muungano Hub & Gateway</p>
+        <div class="nav-links">
+            <a href="dashboard.html">📊 Dashboard</a>
+            <a href="kodi.html">💵 TRA & ZRA (Kodi)</a>
+            <a href="uhamiaji.html">🛂 Uhamiaji</a>
+            <a href="fursa.html" class="active">💼 Fursa na Ajira</a>
+        </div>
+    </div>
+
+    <!-- Main Workspace Area -->
+    <div class="main-content">
+        
+        <!-- Header -->
+        <div class="header-area">
+            <h1>💼 Bodi ya Pamoja ya Fursa</h1>
+            <a href="dashboard.html">&larr; Rudi Dashboard</a>
+        </div>
+
+        <!-- Paneli ya Vichujio (Filters) -->
+        <div class="filter-box">
+            <span>Chuja fursa kulingana na eneo:</span>
+            <div class="filter-buttons">
+                <button id="filterAll" class="filter-btn active">Zote</button>
+                <button id="filterBara" class="filter-btn">Tanzania Bara</button>
+                <button id="filterZanzibar" class="filter-btn">Zanzibar</button>
+            </div>
+        </div>
+
+        <!-- Eneo la Grid ambalo data itajazwa na JS ya ndani -->
+        <div id="opportunitiesGrid" class="opportunities-grid">
+            <!-- Data itajazwa hapa -->
+        </div>
+
+    </div>
+
+    <!-- JavaScript ya Ndani kwa ajili ya Kuchuja Kazi na Zabuni Demo -->
+    <script>
+        // Data za majaribio ya shindano (Kazi, Zabuni na Ruzuku)
+        const fursaData = [
+            { id: 1, title: "Afisa Uchumi wa Buluu II", org: "Wizara ya Bahari", loc: "Unguja", side: "Zanzibar", badgeCls: "badge-znz", desc: "Kusimamia miradi ya vijana ya uvuvi wa kisasa na ukuzaji wa mwani." },
+            { id: 2, title: "Mhandisi wa Mifumo (IT)", org: "TCRA", loc: "Dar es Salaam", side: "Bara", badgeCls: "badge-bara", desc: "Kuendesha na kulinda mifumo ya mawasiliano na data ya nchi." },
+            { id: 3, title: "Zabuni ya Kusambaza Vishkwambi", org: "Wizara ya Elimu", loc: "Pemba", side: "Zanzibar", badgeCls: "badge-znz", desc: "Kusambaza vifaa vya kidijitali na vishkwambi mashuleni Pemba." },
+            { id: 4, title: "Ruzuku ya Kilimo Biashara", org: "SST (Rasilimali ya Muungano)", loc: "Morogoro", side: "Bara", badgeCls: "badge-bara", desc: "Mitungo ya mitaji na ruzuku kwa vikundi vya ujasiriamali vya vijana Bara." }
+        ];
+
+        function renderOpportunities(filter) {
+            const grid = document.getElementById("opportunitiesGrid");
+            if (!grid) return;
+
+            // Kuchuja data
+            const filtered = filter === "All" ? fursaData : fursaData.filter(item => item.side === filter);
+
+            // Kuingiza kadi za HTML kwenye grid
+            grid.innerHTML = filtered.map(item => `
+                <div class="opp-card">
+                    <div>
+                        <div class="opp-header">
+                            <h4 class="opp-title">${item.title}</h4>
+                            <span class="badge ${item.badgeCls}">${item.side}</span>
+                        </div>
+                        <div class="opp-meta">${item.org} — ${item.loc}</div>
+                        <p class="opp-desc">${item.desc}</p>
+                    </div>
+                    <button onclick="alert('Ombi lako limepokelewa kupitia mfumo mmoja wa Muungano Hub!')" class="btn-apply">Omba Fursa Hii</button>
+                </div>
+            `).join('');
+        }
+
+        // Uratibu wa Vitufe vya Filter (Event Listeners)
+        document.addEventListener("DOMContentLoaded", () => {
+            const btns = [
+                { id: "filterAll", type: "All" },
+                { id: "filterBara", type: "Bara" },
+                { id: "filterZanzibar", type: "Zanzibar" }
+            ];
+
+            btns.forEach(btn => {
+                const el = document.getElementById(btn.id);
+                if (el) {
+                    el.addEventListener("click", () => {
+                        // Toa rangi ya bluu kwenye vitufe vyote
+                        btns.forEach(b => {
+                            const otherEl = document.getElementById(b.id);
+                            if (otherEl) otherEl.classList.remove("active");
+                        });
+                        // Weka bluu kwenye kitufe kilichobofyawa
+                        el.classList.add("active");
+                        
+                        // Chakata na uonyeshe upya data
+                        renderOpportunities(btn.type);
+                    });
+                }
+            });
+
+            // Pakia zote mara ya kwanza ukurasa ukifunguka
+            renderOpportunities("All");
+        });
+    </script>
+</body>
+</html>
